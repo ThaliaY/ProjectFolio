@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ request.COOKIES.theme|default:'dark' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectFolio</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <!-- Top-Right Hamburger Button & Floating Drawer -->
+    <div class="global-nav">
+        <button id="menu-toggle" class="pixel-hamburger" aria-label="Menu">☰</button>
+        <div id="menu-drawer" class="hidden">
+            <a href="{% url 'core:home' %}">Home</a>
+            <a href="{% url 'core:about' %}">About & Research</a>
+            <a href="{% url 'core:home' %}">Projects</a>
+            <a href="{% url 'achievements:index' %}">Achievements</a>
+            <a href="#">Travel Log</a>
+            <a href="#">Contact</a>
+            <hr>
+            <label for="sfx-volume">SFX Volume</label>
+            <input type="range" id="sfx-volume" min="0" max="1" step="0.1" value="0.5">
+        </div>
+    </div>
+
+    <audio id="click-sfx" src="{% static 'core/audio/click.mp3' %}" preload="auto"></audio>
+
+    {% block content %}{% endblock %}
+
+    <script src="{% static 'core/js/ui.js' %}"></script>
+</body>
+</html>

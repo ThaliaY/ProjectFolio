@@ -1,0 +1,303 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="desktop-screen">
+    <!-- Left Desktop Icons (Always Visible) -->
+    <div class="desktop-grid">
+        <!-- Column 1: Navigation & Window Triggers -->
+        <div class="icon-column">
+            <a href="{% url 'core:home' %}" class="desktop-icon" title="Home">
+                <div class="icon-art">🏠</div>
+            </a>
+            <button type="button" class="desktop-icon window-trigger" data-target="window-about" title="About Me">
+                <div class="icon-art">👤</div>
+            </button>
+            <button type="button" class="desktop-icon window-trigger" data-target="window-research" title="Research">
+                <div class="icon-art">🔍</div>
+            </button>
+            <button type="button" class="desktop-icon window-trigger" data-target="window-travellog" title="Travel Log">
+                <div class="icon-art">🌍</div>
+            </button>
+            <button type="button" class="desktop-icon window-trigger" data-target="window-achievements" title="Achievements">
+                <div class="icon-art">🏆</div>
+            </button>
+            <button type="button" class="desktop-icon window-trigger" data-target="window-contact" title="Contact">
+                <div class="icon-art">✉️</div>
+            </button>
+        </div>
+
+        <!-- Columns 2 & 3: Dynamic Project Folders from Database -->
+        <div class="folder-grid">
+            {% for project in all_projects %}
+            <button type="button"
+                class="desktop-icon window-trigger"
+                data-target="project-win-{{ project.id }}"
+                title="{{ project.title }}">
+                <div class="folder-art">📁</div>
+            </button>
+            {% empty %}
+            <p style="color: #ffd9a0; grid-column: span 2;">Add projects in /admin/</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Separate Draggable/Resizable Window for EACH Project -->
+    {% for project in all_projects %}
+    <div id="project-win-{{ project.id }}" class="os-window hidden"
+         data-index="{{ forloop.counter0 }}"
+         style="top: 10%; left: 32%; width: 480px; height: 380px;">
+        <div class="window-titlebar">
+            <span>{{ project.title }}</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="window-top-row">
+                <div class="embed-preview">
+                    <iframe data-src="{{ project.embed_url }}" src="" title="{{ project.title }}"></iframe>
+                </div>
+                <div class="embed-actions">
+                    {% if project.embed_url %}
+                    <p>Play Here</p>
+                    <button type="button" class="pixel-start-btn start-embed-btn">START</button>
+                    {% endif %}
+                    {% if project.repo_url %}
+                    <p>View on...</p>
+                    <a href="{{ project.repo_url }}" target="_blank" class="repo-box">GitHub</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="window-details">
+                <h3>Project Description:</h3>
+                <p>{{ project.description }}</p>
+                <h3>Skills:</h3>
+                <p>{{ project.skills }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- About Me Window -->
+    <div id="window-about" class="os-window hidden" style="top: 8%; left: 26%; width: 460px; height: 420px;">
+        <div class="window-titlebar">
+            <span>About_Me.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="profile-header">
+                <div class="avatar-frame"><div class="avatar-placeholder">👩‍💻</div></div>
+                <div class="profile-intro">
+                    <h1>Thalia Ysassi</h1>
+                    <p class="subtitle">B.S. in Computer Science & Engineering • UNR</p>
+                    <p>Welcome to ProjectFolio! I build interactive web applications and human-centered interfaces.</p>
+                    <div class="social-links">
+                        <a href="https://github.com" target="_blank" class="pixel-badge">GitHub</a>
+                        <a href="https://linkedin.com" target="_blank" class="pixel-badge">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Research Window -->
+    <div id="window-research" class="os-window hidden" style="top: 14%; left: 42%; width: 480px; height: 420px;">
+        <div class="window-titlebar">
+            <span>Research_Displays.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <h2>// Research & Publications</h2>
+            <div class="research-card">
+                <h3>Human-Computer Interaction & Gamified Portfolios</h3>
+                <p class="research-meta">CS 420 Research Project • University of Nevada, Reno</p>
+                <p>Investigating how spatial OS interfaces and cookie persistence improve recruiter engagement.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Center Window -->
+    <div id="window-achievements" class="os-window hidden" style="top: 8%; left: 24%; width: 640px; height: 480px;">
+        <div class="window-titlebar">
+            <span>Achievement_Center.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body" style="background: #2b1842;">
+            <div class="ach-stats-row">
+                <span>Total Achievements: <strong id="user-ach-count">{{ ach_user_count }}</strong> / {{ ach_total_count }}</span>
+                <span class="ach-col-label">% of all players</span>
+            </div>
+
+            <div class="ach-list">
+                {% for item in achievement_data %}
+                <button type="button"
+                    class="ach-card {% if item.is_completed %}completed{% endif %}"
+                    data-url="{% url 'achievements:toggle' item.obj.id %}">
+                    <div class="ach-icon-box">
+                        {% if item.is_completed %}🏆{% else %}🔒{% endif %}
+                    </div>
+                    <div class="ach-info">
+                        <h3>{{ item.obj.title }}</h3>
+                        <p>{{ item.obj.description }}</p>
+                    </div>
+                    <div class="ach-pct">
+                        <span class="pct-value">{{ item.percentage }}%</span>
+                    </div>
+                </button>
+                {% empty %}
+                <p style="text-align: center; padding: 20px;">No achievements yet—add some in <code>/admin/</code>!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- World Map Window -->
+    <div id="window-travellog" class="os-window hidden" style="top: 8%; left: 22%; width: 660px; height: 460px;">
+        <div class="window-titlebar">
+            <span>World_Travel_Log.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <p style="margin-top: 0;">Click a red pin on the map to open that destination's camera roll & postcards:</p>
+            <div class="world-map-container">
+                <div class="pixel-map-canvas">
+                    {% for dest in all_destinations %}
+                    <button type="button"
+                        class="map-pin window-trigger"
+                        data-target="dest-win-{{ dest.id }}"
+                        data-x="{{ dest.map_x }}"
+                        data-y="{{ dest.map_y }}"
+                        title="{{ dest.country_name }}">
+                        📍<span class="pin-label">{{ dest.country_name }}</span>
+                    </button>
+                    {% empty %}
+                    <p style="padding: 20px;">Add destinations with X/Y % coordinates in <code>/admin/</code>!</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Separate Destination Window for EACH Pinned Country -->
+    {% for dest in all_destinations %}
+    <div id="dest-win-{{ dest.id }}" class="os-window hidden" style="top: 12%; left: 28%; width: 540px; height: 500px;">
+        <div class="window-titlebar">
+            <span>{{ dest.country_name }}_Camera.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <h2>{{ dest.country_name }} {% if dest.city_or_region %}— {{ dest.city_or_region }}{% endif %}</h2>
+            <p>{{ dest.summary }}</p>
+
+            {% if dest.related_project %}
+            <button type="button" class="pixel-badge window-trigger" data-target="project-win-{{ dest.related_project.id }}">
+                🔗 Related Project: {{ dest.related_project.title }}
+            </button>
+            {% endif %}
+
+            <div class="camera-frame" tabindex="0">
+                {% if dest.photos.all %}
+                <div class="camera-slides">
+                    {% for photo in dest.photos.all %}
+                    <div class="camera-slide {% if not forloop.first %}hidden{% endif %}">
+                        <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
+                        <p class="camera-caption">{{ photo.caption }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="camera-controls">
+                    <button type="button" class="cam-prev">◀ Prev</button>
+                    <span class="cam-counter">1 / {{ dest.photos.count }}</span>
+                    <button type="button" class="cam-next">Next ▶</button>
+                </div>
+                {% else %}
+                <p style="text-align: center; padding: 24px;">📷 No camera photos uploaded for this stop yet.</p>
+                {% endif %}
+            </div>
+
+            <hr class="pixel-divider">
+
+            <h3>// Visitor Postcards</h3>
+            <form class="postcard-form" data-url="{% url 'travellog:submit_postcard' dest.id %}" enctype="multipart/form-data">
+                <input type="text" name="sender_name" placeholder="Your Name" maxlength="60" required class="pixel-input">
+                <textarea name="message" placeholder="Write a postcard note (max 280 chars)..." maxlength="280" rows="2" required class="pixel-input"></textarea>
+                <input type="file" name="image" accept="image/*" class="pixel-input">
+                <button type="submit" class="pixel-start-btn">Send Postcard</button>
+                <p class="postcard-status" style="font-size: 0.85rem; color: #ffd9a0;"></p>
+            </form>
+
+            <div class="postcard-wall">
+                {% for pc in dest.approved_postcards %}
+                <div class="postcard-item">
+                    {% if pc.image %}<img src="{{ pc.image.url }}" alt="Postcard">{% endif %}
+                    <strong>From {{ pc.sender_name }}:</strong>
+                    <p>{{ pc.message }}</p>
+                </div>
+                {% empty %}
+                <p style="font-size: 0.85rem; opacity: 0.8;">No approved postcards yet—be the first to send one!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Letter-Style Contact Window (FR-5, FR-21) -->
+<div id="window-contact" class="os-window hidden" style="top: 10%; left: 30%; width: 500px; height: 470px;">
+    <div class="window-titlebar">
+        <span>Send_Letter.exe</span>
+        <div class="window-controls">
+            <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+            <button type="button" class="win-close-btn" title="Close">X</button>
+        </div>
+    </div>
+    <div class="window-body letter-paper">
+        <div class="letter-header">
+            <h2>✉️ Dear Thalia,</h2>
+            <span class="letter-stamp">POSTAGE<br>PAID</span>
+        </div>
+
+        <form id="contact-form" data-url="{% url 'contact:send' %}" class="letter-form">
+            <input type="text" name="sender_name" placeholder="Your Name" maxlength="100" required class="letter-input">
+            <input type="email" name="sender_email" placeholder="Your Email Address" required class="letter-input">
+            <input type="text" name="subject" placeholder="Subject" maxlength="150" required class="letter-input">
+            <textarea name="message" placeholder="Write your letter here..." rows="5" required class="letter-input"></textarea>
+
+            <label class="copy-checkbox">
+                <input type="checkbox" name="send_copy" checked>
+                Send a copy of this letter to my email
+            </label>
+
+            <button type="submit" class="pixel-start-btn">Send Letter ✈️</button>
+            <p id="contact-status" class="contact-status"></p>
+        </form>
+    </div>
+</div>
+
+    <footer class="os-taskbar">
+        <span class="brand-name">ProjectFolio</span>
+        <div class="taskbar-right">
+            <button id="theme-toggle" class="taskbar-btn" aria-label="Toggle Theme">🌙</button>
+            <button id="mute-toggle" class="taskbar-btn" aria-label="Sound">🔊</button>
+            <span class="last-updated">Last Updated<br>12/03/2026</span>
+        </div>
+    </footer>
+</div>
+{% endblock %}

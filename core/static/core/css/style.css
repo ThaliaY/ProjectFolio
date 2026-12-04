@@ -1,0 +1,683 @@
+/* 1. Reset & Theme Variables */
+:root[data-theme="dark"] {
+    --bg-color: #1a1025;
+    --text-color: #f4f4f9;
+    --panel-bg: #2a1b3d;
+    --outline-color: #ffffff;
+}
+
+:root[data-theme="light"] {
+    --bg-color: #f5efe6;
+    --text-color: #222222;
+    --panel-bg: #ffffff;
+    --outline-color: #333333;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+/* 2. Starry Night Sky Desktop Background */
+.desktop-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #241744;
+    background-image:
+        radial-gradient(#ffd9a0 2px, transparent 2px),
+        radial-gradient(#c792ea 2px, transparent 2px),
+        linear-gradient(180deg, #1b1136 0%, #311d5c 65%, #482878 100%);
+    background-size: 90px 90px, 130px 130px, 100% 100%;
+    background-position: 0 0, 45px 45px, 0 0;
+    overflow: hidden;
+}
+
+:root[data-theme="light"] .desktop-screen {
+    background-color: #7ec8e3;
+    background-image: linear-gradient(180deg, #5da9e9 0%, #9be3ff 70%, #d8f3dc 100%);
+}
+
+/* 3. Top-Right White Pixel Hamburger Button & Drawer */
+.global-nav {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.pixel-hamburger {
+    width: 68px;
+    height: 68px;
+    font-size: 2.4rem;
+    line-height: 1;
+    background: #ffffff;
+    color: #000000;
+    border: 4px solid #000000;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+#menu-drawer {
+    margin-top: 8px;
+    background: var(--panel-bg);
+    color: var(--text-color);
+    border: 3px solid var(--outline-color);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 190px;
+}
+
+#menu-drawer a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#menu-drawer a:hover {
+    text-decoration: underline;
+}
+
+#menu-drawer.hidden {
+    display: none;
+}
+
+/* 4. Desktop Icons Grid */
+.desktop-grid {
+    display: flex;
+    gap: 28px;
+    padding: 24px 32px;
+}
+
+.icon-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 72px);
+    grid-auto-rows: 72px;
+    gap: 22px;
+}
+
+.desktop-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.desktop-icon:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 4px #ffffff);
+}
+
+.icon-art, .folder-art {
+    font-size: 3.2rem;
+    filter: drop-shadow(3px 3px 0px #000000);
+}
+
+.folder-art {
+    color: #ffe680;
+}
+
+/* 5. Universal Multi-Window, Draggable & Resizable Styles */
+.os-window {
+    position: absolute;
+    top: 14%;
+    left: 36%;
+    width: 480px;
+    min-width: 300px;
+    min-height: 220px;
+    max-width: 96vw;
+    max-height: calc(100vh - 60px);
+    background: #531b93;
+    border: 4px solid #1a0836;
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    overflow: hidden;
+    z-index: 40;
+}
+
+:root[data-theme="light"] .os-window {
+    background: #ffffff;
+    color: #1a0836;
+}
+
+.os-window.hidden {
+    display: none;
+}
+
+.os-window.maximized {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: calc(100vh - 44px) !important;
+    max-width: 100vw;
+    max-height: calc(100vh - 44px);
+    resize: none;
+}
+
+.window-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #3d1270;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-bottom: 3px solid #1a0836;
+    cursor: grab;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.window-titlebar:active {
+    cursor: grabbing;
+}
+
+.window-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.window-controls button {
+    background: #6a28b8;
+    color: #ffffff;
+    border: 2px solid #1a0836;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.window-controls .win-close-btn {
+    background: #d9385a;
+}
+
+.window-body {
+    padding: 16px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    flex: 1;
+}
+
+/* 6. Project Window Contents */
+.window-top-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.embed-preview {
+    flex: 2;
+    aspect-ratio: 16 / 10;
+    background: #000000;
+    border: 2px solid #1a0836;
+}
+
+.embed-preview iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.embed-actions {
+    flex: 1;
+    text-align: center;
+}
+
+.pixel-start-btn {
+    background: #d9385a;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 6px 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 12px;
+}
+
+.repo-box {
+    display: block;
+    background: #ffffff;
+    color: #1a0836;
+    padding: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid #1a0836;
+    margin-top: 4px;
+}
+
+/* 7. About Me & Research Window Contents */
+.profile-header {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.avatar-frame {
+    width: 96px;
+    height: 96px;
+    background: #3d1270;
+    border: 3px solid #1a0836;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    flex-shrink: 0;
+}
+
+.profile-intro h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.4rem;
+}
+
+.subtitle {
+    margin: 0 0 10px 0;
+    color: #ffd9a0;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+:root[data-theme="light"] .subtitle {
+    color: #531b93;
+}
+
+.social-links, .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.pixel-badge {
+    background: #ffffff;
+    color: #1a0836;
+    border: 2px solid #1a0836;
+    padding: 4px 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.pixel-badge:hover {
+    background: #ffd9a0;
+}
+
+.skill-chip {
+    background: #3d1270;
+    color: #ffffff;
+    border: 2px solid #1a0836;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+.pixel-divider {
+    border: none;
+    border-top: 2px dashed rgba(255, 255, 255, 0.35);
+    margin: 16px 0;
+}
+
+:root[data-theme="light"] .pixel-divider {
+    border-top-color: rgba(26, 8, 54, 0.25);
+}
+
+.research-card {
+    background: rgba(26, 8, 54, 0.45);
+    border: 2px solid #1a0836;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+:root[data-theme="light"] .research-card {
+    background: #f4effa;
+}
+
+.research-meta {
+    font-size: 0.8rem;
+    color: #ffd9a0;
+    margin-top: -6px;
+}
+
+:root[data-theme="light"] .research-meta {
+    color: #531b93;
+}
+
+.inline-btn {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+/* 8. Achievement Center Styles */
+.ach-stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    background: #1e1030;
+    padding: 10px 14px;
+    border: 2px solid #4a2c70;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.ach-col-label {
+    font-size: 0.75rem;
+    color: #cbb2fe;
+}
+
+.ach-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ach-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: #3d245c;
+    color: #d8c8eb;
+    border: 2px solid #5a3885;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.ach-card:hover {
+    background: #4b2d70;
+    border-color: #ffffff;
+}
+
+.ach-card.completed {
+    background: #5c338f;
+    border-color: #ffd9a0;
+    color: #ffffff;
+}
+
+.ach-icon-box {
+    width: 52px;
+    height: 52px;
+    background: #1e1030;
+    border: 2px solid #140924;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.ach-info {
+    flex: 1;
+}
+
+.ach-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+}
+
+.ach-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.ach-pct {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #ffd9a0;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* 9. World Map, Digital Camera & Postcards */
+.world-map-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #1b3b6f;
+    border: 3px solid #1a0836;
+    position: relative;
+}
+
+.pixel-map-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.map-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pin-label {
+    background: #1a0836;
+    color: #ffd9a0;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border: 1px solid #ffffff;
+    white-space: nowrap;
+}
+
+.camera-frame {
+    background: #1e1030;
+    border: 3px solid #1a0836;
+    padding: 12px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.camera-slide img {
+    max-width: 100%;
+    max-height: 220px;
+    border: 2px solid #ffffff;
+}
+
+.camera-slide.hidden {
+    display: none;
+}
+
+.camera-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.camera-controls button {
+    background: #6a28b8;
+    color: #ffffff;
+    border: 2px solid #1a0836;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.postcard-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.pixel-input {
+    background: #ffffff;
+    color: #1a0836;
+    border: 2px solid #1a0836;
+    padding: 6px;
+    font-family: inherit;
+}
+
+.postcard-item {
+    background: rgba(26, 8, 54, 0.55);
+    border: 2px solid #1a0836;
+    padding: 10px;
+    margin-bottom: 8px;
+}
+
+.postcard-item img {
+    max-width: 100%;
+    max-height: 140px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* 10. Bottom OS Taskbar */
+.os-taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    background: #e2e2e2;
+    color: #111111;
+    border-top: 3px solid #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+    z-index: 150;
+}
+
+.brand-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.taskbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.taskbar-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.last-updated {
+    font-size: 0.7rem;
+    text-align: right;
+    line-height: 1.1;
+}
+
+/* 11. Mobile Responsiveness */
+@media (max-width: 768px) {
+    .desktop-grid {
+        padding: 12px;
+    }
+    .icon-column {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .desktop-icon {
+        width: 48px;
+        height: 48px;
+    }
+    .icon-art {
+        font-size: 2rem;
+    }
+    .os-window {
+        left: 4% !important;
+        width: 92% !important;
+    }
+}
+
+/* 12. Letter-Style Contact Window */
+.letter-paper {
+    background: #fdf6e3;
+    color: #2b1d0e;
+}
+
+.letter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #b58900;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.letter-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.letter-stamp {
+    border: 2px dashed #d9385a;
+    color: #d9385a;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 4px 6px;
+    text-align: center;
+    transform: rotate(4deg);
+}
+
+.letter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.letter-input {
+    background: #fffdf7;
+    color: #2b1d0e;
+    border: 2px solid #8c6d46;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.copy-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-status {
+    margin: 4px 0 0 0;
+    font-weight: bold;
+    color: #2a7b46;
+}

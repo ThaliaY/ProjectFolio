@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="desktop-screen">
+    <!-- Left Navigation Bar -->
+    <div class="desktop-grid">
+        <div class="icon-column">
+            <a href="{% url 'core:home' %}" class="desktop-icon" title="Home">
+                <div class="icon-art">🏠</div>
+            </a>
+            <!-- Triggers About Me Window -->
+            <button type="button" class="desktop-icon window-trigger" data-target="window-about" title="About Me">
+                <div class="icon-art">👤</div>
+            </button>
+            <!-- Triggers Research Window -->
+            <button type="button" class="desktop-icon window-trigger" data-target="window-research" title="Research">
+                <div class="icon-art">🔍</div>
+            </button>
+            <a href="#" class="desktop-icon" title="Travel Log">
+                <div class="icon-art">🌍</div>
+            </a>
+            <a href="#" class="desktop-icon" title="Achievements">
+                <div class="icon-art">🏆</div>
+            </a>
+            <a href="#" class="desktop-icon" title="Contact">
+                <div class="icon-art">✉️</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- WINDOW 1: About Me -->
+    <div id="window-about" class="os-window" style="top: 8%; left: 14%; width: 460px; height: 420px;">
+        <div class="window-titlebar">
+            <span>About_Me.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="profile-header">
+                <div class="avatar-frame">
+                    <div class="avatar-placeholder">👩‍💻</div>
+                </div>
+                <div class="profile-intro">
+                    <h1>Thalia Ysassi</h1>
+                    <p class="subtitle">B.S. in Computer Science & Engineering • UNR</p>
+                    <p>
+                        Welcome to ProjectFolio! I enjoy building interactive web applications,
+                        human-centered interfaces, and creative software experiences.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com" target="_blank" class="pixel-badge">GitHub</a>
+                        <a href="https://linkedin.com" target="_blank" class="pixel-badge">LinkedIn</a>
+                        <a href="#" class="pixel-badge">Resume (PDF)</a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="pixel-divider">
+
+            <h3>// Technical Skills</h3>
+            <div class="skills-grid">
+                <span class="skill-chip">Python / Django</span>
+                <span class="skill-chip">HTML5 / CSS3</span>
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">C / C++</span>
+                <span class="skill-chip">HCI & UI/UX</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- WINDOW 2: Research (Staggered position so both are visible at once) -->
+    <div id="window-research" class="os-window" style="top: 16%; left: 48%; width: 480px; height: 440px;">
+        <div class="window-titlebar">
+            <span>Research_Displays.exe</span>
+            <div class="window-controls">
+                <button type="button" class="win-max-btn" title="Fullscreen">□</button>
+                <button type="button" class="win-close-btn" title="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <h2>// Research & Publications</h2>
+
+            <div class="research-card">
+                <h3>Human-Computer Interaction & Gamified Portfolios</h3>
+                <p class="research-meta">CS 420 Research Project • University of Nevada, Reno</p>
+                <p>
+                    Investigating how interactive spatial interfaces, immediate feedback, and cookie-based
+                    state persistence improve recruiter engagement compared to static resume templates.
+                </p>
+                <a href="#" class="repo-box inline-btn">Read Paper / View Poster</a>
+            </div>
+
+            <div class="research-card">
+                <h3>Second Research Project / Lab Work</h3>
+                <p class="research-meta">Role / Lab Name • Year</p>
+                <p>Summarize your methodology, tools used, and key findings here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom OS Taskbar -->
+    <footer class="os-taskbar">
+        <span class="brand-name">ProjectFolio</span>
+        <div class="taskbar-right">
+            <button id="theme-toggle" class="taskbar-btn" aria-label="Toggle Theme">🌙</button>
+            <button id="mute-toggle" class="taskbar-btn" aria-label="Sound">🔊</button>
+            <span class="last-updated">Last Updated<br>12/03/2026</span>
+        </div>
+    </footer>
+</div>
+{% endblock %}
