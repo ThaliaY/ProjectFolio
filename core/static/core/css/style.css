@@ -22,6 +22,12 @@ body {
     overflow: hidden;
 }
 
+/* Automatically hide the top-right hamburger button while any window is maximized */
+body:has(.os-window.maximized) .global-nav {
+    display: none;
+}
+
+
 /* 2. Starry Night Sky Desktop Background */
 .desktop-screen {
     position: relative;
@@ -198,17 +204,21 @@ body {
 
 .window-controls {
     display: flex;
-    gap: 4px;
+    gap: 6px;
 }
 
 .window-controls button {
     background: #6a28b8;
     color: #ffffff;
     border: 2px solid #1a0836;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     cursor: pointer;
     font-weight: bold;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .window-controls .win-close-btn {
