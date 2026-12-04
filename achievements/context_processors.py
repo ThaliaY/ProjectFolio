@@ -1,9 +1,9 @@
 from .models import Achievement, SiteStats
+from .views import _get_completed_ids
 
 def achievements_context(request):
     stats, _ = SiteStats.objects.get_or_create(id=1)
-    raw = request.COOKIES.get('completed_achievements', '')
-    completed_ids = [int(x) for x in raw.split(',') if x.isdigit()]
+    completed_ids = _get_completed_ids(request)
     achievements = Achievement.objects.all()
 
     data = [
@@ -16,6 +16,6 @@ def achievements_context(request):
     ]
     return {
         'achievement_data': data,
-        'ach_total_count': achievements.count(),
+        'ach_total_count': len(achievements),
         'ach_user_count': len(completed_ids),
     }

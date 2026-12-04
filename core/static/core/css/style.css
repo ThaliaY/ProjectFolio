@@ -41,7 +41,10 @@ body:has(.os-window.maximized) .global-nav {
     background-size: 90px 90px, 130px 130px, 100% 100%;
     background-position: 0 0, 45px 45px, 0 0;
     overflow: hidden;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
 }
+
 
 :root[data-theme="light"] .desktop-screen {
     background-color: #7ec8e3;
@@ -84,13 +87,22 @@ body:has(.os-window.maximized) .global-nav {
     min-width: 190px;
 }
 
-#menu-drawer a {
+#menu-drawer a,
+.drawer-link {
+    background: none;
+    border: none;
+    padding: 0;
     color: var(--text-color);
-    text-decoration: none;
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: bold;
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
 }
 
-#menu-drawer a:hover {
+#menu-drawer a:hover,
+.drawer-link:hover {
     text-decoration: underline;
 }
 
