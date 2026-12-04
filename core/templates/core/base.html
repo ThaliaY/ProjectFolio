@@ -13,11 +13,11 @@
         <button id="menu-toggle" class="pixel-hamburger" aria-label="Menu">☰</button>
         <div id="menu-drawer" class="hidden">
             <a href="{% url 'core:home' %}">Home</a>
-            <a href="{% url 'core:about' %}">About & Research</a>
-            <a href="{% url 'core:home' %}">Projects</a>
-            <a href="{% url 'achievements:index' %}">Achievements</a>
-            <a href="#">Travel Log</a>
-            <a href="#">Contact</a>
+            <button type="button" class="drawer-link window-trigger" data-target="window-about">About Me</button>
+            <button type="button" class="drawer-link window-trigger" data-target="window-research">Research</button>
+            <button type="button" class="drawer-link window-trigger" data-target="window-achievements">Achievements</button>
+            <button type="button" class="drawer-link window-trigger" data-target="window-travellog">Travel Log</button>
+            <button type="button" class="drawer-link window-trigger" data-target="window-contact">Contact</button>
             <hr>
             <label for="sfx-volume">SFX Volume</label>
             <input type="range" id="sfx-volume" min="0" max="1" step="0.1" value="0.5">

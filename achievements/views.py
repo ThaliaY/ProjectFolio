@@ -8,39 +8,6 @@ def _get_completed_ids(request):
     raw = request.COOKIES.get('completed_achievements', '')
     return [int(x) for x in raw.split(',') if x.isdigit()]
 
-@ensure_csrf_cookie
-def index(request):
-    stats, _ = SiteStats.objects.get_or_create(id=1)
-    is_new_visitor = not request.COOKIES.get('pf_visitor')
-
-    if is_new_visitor:
-        stats.total_visitors += 1
-        stats.save()
-
-    completed_ids = _get_completed_ids(request)
-    achievements = Achievement.objects.all()
-
-    achievement_data = [
-        {
-            'obj': ach,
-            'is_completed': ach.id in completed_ids,
-            'percentage': ach.completion_percentage(stats.total_visitors),
-        }
-        for ach in achievements
-    ]
-
-    response = render(request, 'achievements/index.html', {
-        'achievement_data': achievement_data,
-        'total_count': achievements.count(),
-        'user_completed_count': len(completed_ids),
-    })
-
-    if is_new_visitor:
-        response.set_cookie('pf_visitor', '1', max_age=31536000, samesite='Lax')
-
-    return response
-
-
 @require_POST
 def toggle_achievement(request, achievement_id):
     achievement = get_object_or_404(Achievement, id=achievement_id)

@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+
     // 5. Universal Multi-Window Manager (Drag, Focus, Maximize, Close)
     let highestZIndex = 50;
 
@@ -84,9 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const titlebar = winEl.querySelector('.window-titlebar');
-        const closeBtn = winEl.querySelector('.win-close-btn, #win-close');
+        const closeBtn = winEl.querySelector('.win-close-btn');
         const minBtn = winEl.querySelector('.win-min-btn');
-        const maxBtn = winEl.querySelector('.win-max-btn, #win-max');
+        const maxBtn = winEl.querySelector('.win-max-btn');
 
         winEl.addEventListener('mousedown', () => bringToFront(winEl));
 
@@ -158,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.window-trigger').forEach(trigger => {
         trigger.addEventListener('click', () => {
             playClickSound();
+            if (menuDrawer) menuDrawer.classList.add('hidden');
             const targetWin = document.getElementById(trigger.dataset.target);
             if (targetWin) {
                 targetWin.classList.remove('hidden');
@@ -165,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
 
     // 6. Start Embedded Project inside Any Project Window
     document.querySelectorAll('.start-embed-btn').forEach(btn => {
