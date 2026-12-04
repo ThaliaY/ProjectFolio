@@ -85,10 +85,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const titlebar = winEl.querySelector('.window-titlebar');
         const closeBtn = winEl.querySelector('.win-close-btn, #win-close');
+        const minBtn = winEl.querySelector('.win-min-btn');
         const maxBtn = winEl.querySelector('.win-max-btn, #win-max');
 
         winEl.addEventListener('mousedown', () => bringToFront(winEl));
 
+        if (minBtn) {
+            minBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playClickSound();
+                if (winEl.classList.contains('maximized')) {
+                    // Revert fullscreen window back to original size (and bring back hamburger menu)
+                    winEl.classList.remove('maximized');
+                } else {
+                    // Minimize (hide) normal-sized window to desktop
+                    winEl.classList.add('hidden');
+                }
+            });
+        }
+        
         if (closeBtn) {
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
