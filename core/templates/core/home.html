@@ -3,27 +3,27 @@
 
 {% block content %}
 <div class="desktop-screen">
-    <!-- Left Desktop Icons (Always Visible) -->
+        <!-- Left Desktop Icons (Always Visible) -->
     <div class="desktop-grid">
         <!-- Column 1: Navigation & Window Triggers -->
         <div class="icon-column">
             <a href="{% url 'core:home' %}" class="desktop-icon" title="Home">
-                <div class="icon-art">🏠</div>
+                <img src="{% static 'core/img/Home-Icon.png' %}" alt="Home" class="icon-img">
             </a>
             <button type="button" class="desktop-icon window-trigger" data-target="window-about" title="About Me">
-                <div class="icon-art">👤</div>
+                <img src="{% static 'core/img/AboutMe-Icon.png' %}" alt="About Me" class="icon-img">
             </button>
             <button type="button" class="desktop-icon window-trigger" data-target="window-research" title="Research">
-                <div class="icon-art">🔍</div>
+                <img src="{% static 'core/img/Research-Icon.png' %}" alt="Research" class="icon-img">
             </button>
             <button type="button" class="desktop-icon window-trigger" data-target="window-travellog" title="Travel Log">
-                <div class="icon-art">🌍</div>
+                <img src="{% static 'core/img/TravelLog-Icon.png' %}" alt="Travel Log" class="icon-img">
             </button>
             <button type="button" class="desktop-icon window-trigger" data-target="window-achievements" title="Achievements">
-                <div class="icon-art">🏆</div>
+                <img src="{% static 'core/img/Achievements-Icon.png' %}" alt="Achievements" class="icon-img">
             </button>
             <button type="button" class="desktop-icon window-trigger" data-target="window-contact" title="Contact">
-                <div class="icon-art">✉️</div>
+                <img src="{% static 'core/img/ContactMe-Icon.png' %}" alt="Contact" class="icon-img">
             </button>
         </div>
 
@@ -31,10 +31,12 @@
         <div class="folder-grid">
             {% for project in all_projects %}
             <button type="button"
-                class="desktop-icon window-trigger"
+                class="desktop-icon window-trigger project-folder-btn"
                 data-target="project-win-{{ project.id }}"
+                data-closed-icon="{% static 'core/img/ClosedProject-Icon.png' %}"
+                data-open-icon="{% static 'core/img/OpenProject-Icon.png' %}"
                 title="{{ project.title }}">
-                <div class="folder-art">📁</div>
+                <img src="{% static 'core/img/ClosedProject-Icon.png' %}" alt="{{ project.title }}" class="icon-img">
             </button>
             {% empty %}
             <p style="color: #ffd9a0; grid-column: span 2;">Add projects in /admin/</p>
@@ -42,6 +44,8 @@
         </div>
     </div>
 
+
+    
     <!-- Separate Draggable/Resizable Window for EACH Project -->
     {% for project in all_projects %}
     <div id="project-win-{{ project.id }}" class="os-window hidden"

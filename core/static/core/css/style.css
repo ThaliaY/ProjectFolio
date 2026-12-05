@@ -113,26 +113,27 @@ body:has(.os-window.maximized) .global-nav {
 /* 4. Desktop Icons Grid */
 .desktop-grid {
     display: flex;
-    gap: 28px;
+    gap: 32px;
     padding: 24px 32px;
 }
 
 .icon-column {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
 }
 
 .folder-grid {
     display: grid;
-    grid-template-columns: repeat(2, 72px);
-    grid-auto-rows: 72px;
-    gap: 22px;
+    grid-template-columns: repeat(2, 96px);
+    grid-auto-rows: 96px;
+    gap: 24px;
 }
 
 .desktop-icon {
-    width: 72px;
-    height: 72px;
+    width: 96px;
+    height: 96px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -145,16 +146,16 @@ body:has(.os-window.maximized) .global-nav {
 
 .desktop-icon:hover {
     transform: scale(1.08);
-    filter: drop-shadow(0 0 4px #ffffff);
+    filter: drop-shadow(0 0 6px #ffffff);
 }
 
-.icon-art, .folder-art {
-    font-size: 3.2rem;
+.desktop-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
     filter: drop-shadow(3px 3px 0px #000000);
-}
-
-.folder-art {
-    color: #ffe680;
 }
 
 /* 5. Universal Multi-Window, Draggable & Resizable Styles */

@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Restore Theme & Volume Cookies
     const savedTheme = getCookie('theme') || 'dark';
     htmlEl.setAttribute('data-theme', savedTheme);
-
     const savedVolume = getCookie('sfx_volume');
     let currentVolume = savedVolume !== null ? parseFloat(savedVolume) : 0.5;
     if (volumeSlider) volumeSlider.value = currentVolume;
@@ -39,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             menuDrawer.classList.toggle('hidden');
         });
     }
-
+    
     // 3. Light/Dark Mode Toggle (Bottom Taskbar Moon Button)
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
@@ -68,10 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
-    // 5. Universal Multi-Window Manager (Drag, Focus, Maximize, Close)
+    // 5. Universal Multi-Window Manager (Drag, Focus, Maximize, Minimize, Close)
     let highestZIndex = 50;
-
     function bringToFront(winEl) {
         highestZIndex += 1;
         winEl.style.zIndex = highestZIndex;
@@ -89,28 +86,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const minBtn = winEl.querySelector('.win-min-btn');
         const maxBtn = winEl.querySelector('.win-max-btn');
 
-        winEl.addEventListener('mousedown', () => bringToFront(winEl));
+        function resetFolderIconIfClosed() {
+            if (!winEl.classList.contains('hidden')) return;
+            const folderBtn = document.querySelector(`.project-folder-btn[data-target="${winEl.id}"]`);
+            if (folderBtn && folderBtn.dataset.closedIcon) {
+                const img = folderBtn.querySelector('img');
+                if (img) img.src = folderBtn.dataset.closedIcon;
+            }
+        }
 
+        winEl.addEventListener('mousedown', () => bringToFront(winEl));
         if (minBtn) {
             minBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 playClickSound();
                 if (winEl.classList.contains('maximized')) {
-                    // Revert fullscreen window back to original size (and bring back hamburger menu)
                     winEl.classList.remove('maximized');
                 } else {
-                    // Minimize (hide) normal-sized window to desktop
                     winEl.classList.add('hidden');
+                    resetFolderIconIfClosed();
                 }
-            });
+                });
         }
-        
+
         if (closeBtn) {
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 playClickSound();
                 winEl.classList.add('hidden');
                 winEl.classList.remove('maximized');
+                resetFolderIconIfClosed();
                 const iframe = winEl.querySelector('iframe');
                 if (iframe) iframe.src = '';
             });
@@ -127,7 +132,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (titlebar) {
             let isDragging = false, offsetX = 0, offsetY = 0;
-
             titlebar.addEventListener('mousedown', (e) => {
                 if (e.target.closest('button')) return;
                 if (winEl.classList.contains('maximized')) return;
@@ -136,13 +140,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 offsetX = e.clientX - winEl.offsetLeft;
                 offsetY = e.clientY - winEl.offsetTop;
             });
-
             document.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
                 winEl.style.left = `${e.clientX - offsetX}px`;
                 winEl.style.top = `${e.clientY - offsetY}px`;
             });
-
             document.addEventListener('mouseup', () => {
                 isDragging = false;
             });
@@ -164,10 +166,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (targetWin) {
                 targetWin.classList.remove('hidden');
                 bringToFront(targetWin);
+                if (trigger.dataset.openIcon) {
+                    const img = trigger.querySelector('img');
+                    if (img) img.src = trigger.dataset.openIcon;
+                }
             }
         });
     });
-
 
     // 6. Start Embedded Project inside Any Project Window
     document.querySelectorAll('.start-embed-btn').forEach(btn => {
@@ -176,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const winBody = btn.closest('.window-body');
             const iframe = winBody ? winBody.querySelector('iframe') : null;
             if (iframe && iframe.dataset.src) {
-                iframe.src = iframe.dataset.src;
+              iframe.src = iframe.dataset.src;
             }
         });
     });
@@ -195,7 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             if (!res.ok) return;
             const data = await res.json();
-
             card.classList.toggle('completed', data.completed);
             card.querySelector('.ach-icon-box').textContent = data.completed ? '🏆' : '🔒';
             card.querySelector('.pct-value').textContent = `${data.percentage}%`;
@@ -209,8 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const slides = cam.querySelectorAll('.camera-slide');
         const counter = cam.querySelector('.cam-counter');
         let current = 0;
-
-        function showSlide(idx) {
+            function showSlide(idx) {
             if (!slides.length) return;
             current = (idx + slides.length) % slides.length;
             slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
@@ -245,7 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data.ok) form.reset();
         });
     });
-     // 10. Letter Contact Form Submission
+
+    // 10. Letter Contact Form Submission
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
