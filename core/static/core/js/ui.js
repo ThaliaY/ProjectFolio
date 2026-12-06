@@ -208,28 +208,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 8. Digital Camera Gallery (Button & Left/Right Arrow Key Navigation)
-    document.querySelectorAll('.camera-frame').forEach(cam => {
-        const slides = cam.querySelectorAll('.camera-slide');
-        const counter = cam.querySelector('.cam-counter');
+    // 8. Digital Camera Gallery (Left Camera LCD + Right Sheet < [1 of ...] > Controls)
+    document.querySelectorAll('.scrapbook-spread').forEach(spread => {
+        const slides = spread.querySelectorAll('.camera-slide');
+        const counter = spread.querySelector('.cam-counter');
         let current = 0;
-            function showSlide(idx) {
+
+        function showSlide(idx) {
             if (!slides.length) return;
             current = (idx + slides.length) % slides.length;
             slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
-            if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+            if (counter) counter.textContent = `[${current + 1} of ${slides.length}]`;
         }
 
-        const prevBtn = cam.querySelector('.cam-prev');
-        const nextBtn = cam.querySelector('.cam-next');
+        const prevBtn = spread.querySelector('.cam-prev');
+        const nextBtn = spread.querySelector('.cam-next');
         if (prevBtn) prevBtn.addEventListener('click', () => { playClickSound(); showSlide(current - 1); });
         if (nextBtn) nextBtn.addEventListener('click', () => { playClickSound(); showSlide(current + 1); });
-
-        cam.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') showSlide(current - 1);
-            if (e.key === 'ArrowRight') showSlide(current + 1);
-        });
     });
+
+    // 8b. Postcard "Draw a New Card" Deck Cycler
+    document.querySelectorAll('.postcard-deck').forEach(deck => {
+        const cards = deck.querySelectorAll('.airmail-postcard');
+        const drawBtn = deck.querySelector('.draw-card-btn');
+        let cardIdx = 0;
+
+        if (drawBtn && cards.length > 1) {
+            drawBtn.addEventListener('click', () => {
+                playClickSound();
+                cardIdx = (cardIdx + 1) % cards.length;
+                cards.forEach((c, i) => c.classList.toggle('hidden', i !== cardIdx));
+            });
+        }
+    });
+
 
     // 9. Postcard AJAX Form Submission
     document.querySelectorAll('.postcard-form').forEach(form => {

@@ -171,8 +171,8 @@
         </div>
     </div>
 
-    <!-- World Map Window -->
-    <div id="window-travellog" class="os-window hidden" style="top: 8%; left: 22%; width: 660px; height: 460px;">
+        <!-- World Map Window (Corkboard Scrapbook Style) -->
+    <div id="window-travellog" class="os-window hidden" style="top: 8%; left: 18%; width: 680px; height: 480px;">
         <div class="window-titlebar">
             <span>World_Travel_Log.exe</span>
             <div class="window-controls">
@@ -181,8 +181,12 @@
                 <button type="button" class="win-close-btn" title="Close">X</button>
             </div>
         </div>
-        <div class="window-body">
-            <p style="margin-top: 0;">Click a red pin on the map to open that destination's camera roll & postcards:</p>
+        <div class="window-body corkboard-bg">
+            <div class="scrapbook-header">
+                <span class="sticky-note">📌 Places I've Been</span>
+                <div class="travel-pill-banner">Travel Log</div>
+            </div>
+
             <div class="world-map-container">
                 <div class="pixel-map-canvas">
                     {% for dest in all_destinations %}
@@ -195,79 +199,133 @@
                         📍<span class="pin-label">{{ dest.country_name }}</span>
                     </button>
                     {% empty %}
-                    <p style="padding: 20px;">Add destinations with X/Y % coordinates in <code>/admin/</code>!</p>
+                    <p style="padding: 20px; color: #fff;">Add destinations with X/Y % coordinates in <code>/admin/</code>!</p>
                     {% endfor %}
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Separate Destination Window for EACH Pinned Country -->
+    <!-- Separate Destination Window (Two-Column Digital Camera & Details + Airmail Postcards) -->
     {% for dest in all_destinations %}
-    <div id="dest-win-{{ dest.id }}" class="os-window hidden" style="top: 12%; left: 28%; width: 540px; height: 500px;">
+    <div id="dest-win-{{ dest.id }}" class="os-window hidden" style="top: 10%; left: 24%; width: 680px; height: 500px;">
         <div class="window-titlebar">
-            <span>{{ dest.country_name }}_Camera.exe</span>
+            <span>{{ dest.country_name }}_Scrapbook.exe</span>
             <div class="window-controls">
                 <button type="button" class="win-min-btn" title="Minimize">_</button>
                 <button type="button" class="win-max-btn" title="Fullscreen">□</button>
                 <button type="button" class="win-close-btn" title="Close">X</button>
             </div>
         </div>
-        <div class="window-body">
-            <h2>{{ dest.country_name }} {% if dest.city_or_region %}— {{ dest.city_or_region }}{% endif %}</h2>
-            <p>{{ dest.summary }}</p>
-
-            {% if dest.related_project %}
-            <button type="button" class="pixel-badge window-trigger" data-target="project-win-{{ dest.related_project.id }}">
-                🔗 Related Project: {{ dest.related_project.title }}
-            </button>
-            {% endif %}
-
-            <div class="camera-frame" tabindex="0">
-                {% if dest.photos.all %}
-                <div class="camera-slides">
-                    {% for photo in dest.photos.all %}
-                    <div class="camera-slide {% if not forloop.first %}hidden{% endif %}">
-                        <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
-                        <p class="camera-caption">{{ photo.caption }}</p>
+        <div class="window-body corkboard-bg">
+            <!-- Top Two-Column Scrapbook Spread (Matches Reference Image 2) -->
+            <div class="scrapbook-spread">
+                <!-- Left Column: Country Tag + Pink Digital Camera -->
+                <div class="scrapbook-left">
+                    <div class="country-tag-card">
+                        <strong>{{ dest.country_name }}</strong>
+                        {% if dest.city_or_region %}<br><small>{{ dest.city_or_region }}</small>{% endif %}
                     </div>
-                    {% endfor %}
+
+                    <div class="digital-camera-body camera-frame" tabindex="0">
+                        <div class="camera-top-trim">
+                            <span class="cam-brand">PIXEL-SHOT</span>
+                            <span class="cam-flash">⚡</span>
+                        </div>
+                        <div class="camera-lcd-screen">
+                            {% if dest.photos.all %}
+                            <div class="camera-slides">
+                                {% for photo in dest.photos.all %}
+                                <div class="camera-slide {% if not forloop.first %}hidden{% endif %}">
+                                    <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
+                                    <span class="lcd-caption">{{ photo.caption }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="lcd-empty">Picture Here</p>
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
-                <div class="camera-controls">
-                    <button type="button" class="cam-prev">◀ Prev</button>
-                    <span class="cam-counter">1 / {{ dest.photos.count }}</span>
-                    <button type="button" class="cam-next">Next ▶</button>
+
+                <!-- Right Column: White Journal Sheet with < [1 of ...] > Controls -->
+                <div class="journal-sheet">
+                    <h2 class="journal-title">{{ dest.city_or_region|default:dest.country_name }}</h2>
+                    <div class="journal-divider">◆────────────────────◆</div>
+                    <div class="journal-text">
+                        <p>{{ dest.summary }}</p>
+                        {% if dest.related_project %}
+                        <button type="button" class="pixel-badge window-trigger" data-target="project-win-{{ dest.related_project.id }}">
+                            🔗 Related Project: {{ dest.related_project.title }}
+                        </button>
+                        {% endif %}
+                    </div>
+
+                    {% if dest.photos.all %}
+                    <div class="journal-cam-nav">
+                        <button type="button" class="cam-prev">&lt;</button>
+                        <span class="cam-counter">[1 of {{ dest.photos.count }}]</span>
+                        <button type="button" class="cam-next">&gt;</button>
+                    </div>
+                    {% endif %}
                 </div>
-                {% else %}
-                <p style="text-align: center; padding: 24px;">📷 No camera photos uploaded for this stop yet.</p>
-                {% endif %}
             </div>
 
-            <hr class="pixel-divider">
+            <!-- Bottom Section: Airmail Postcard Deck & Submission (Matches Reference Image 3) -->
+            <div class="postcard-section-box">
+                <h3 class="postcard-heading">📮 Visitor Postcards</h3>
 
-            <h3>// Visitor Postcards</h3>
-            <form class="postcard-form" data-url="{% url 'travellog:submit_postcard' dest.id %}" enctype="multipart/form-data">
-                <input type="text" name="sender_name" placeholder="Your Name" maxlength="60" required class="pixel-input">
-                <textarea name="message" placeholder="Write a postcard note (max 280 chars)..." maxlength="280" rows="2" required class="pixel-input"></textarea>
-                <input type="file" name="image" accept="image/*" class="pixel-input">
-                <button type="submit" class="pixel-start-btn">Send Postcard</button>
-                <p class="postcard-status" style="font-size: 0.85rem; color: #ffd9a0;"></p>
-            </form>
+                {% if dest.approved_postcards %}
+                <div class="postcard-deck">
+                    {% for pc in dest.approved_postcards %}
+                    <div class="airmail-postcard {% if not forloop.first %}hidden{% endif %}">
+                        <div class="postcard-inner">
+                            <div class="postcard-left">
+                                <div class="polaroid-photo">
+                                    <div class="polaroid-tape"></div>
+                                    {% if pc.image %}
+                                    <img src="{{ pc.image.url }}" alt="Postcard photo">
+                                    {% else %}
+                                    <div class="polaroid-placeholder">📷</div>
+                                    {% endif %}
+                                </div>
+                                <div class="postcard-from">FROM: <span>{{ pc.sender_name }}</span></div>
+                            </div>
+                            <div class="postcard-divider"></div>
+                            <div class="postcard-right">
+                                <div class="postcard-stamp">🌸<br>POST</div>
+                                <p class="postcard-msg">{{ pc.message }}</p>
+                                <div class="postcard-lines"></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
 
-            <div class="postcard-wall">
-                {% for pc in dest.approved_postcards %}
-                <div class="postcard-item">
-                    {% if pc.image %}<img src="{{ pc.image.url }}" alt="Postcard">{% endif %}
-                    <strong>From {{ pc.sender_name }}:</strong>
-                    <p>{{ pc.message }}</p>
+                    {% if dest.approved_postcards|length > 1 %}
+                    <button type="button" class="draw-card-btn">Draw a New Card</button>
+                    {% endif %}
                 </div>
-                {% empty %}
-                <p style="font-size: 0.85rem; opacity: 0.8;">No approved postcards yet—be the first to send one!</p>
-                {% endfor %}
+                {% else %}
+                <p style="color: #fdf6e3; text-align: center; font-size: 0.85rem;">No approved postcards yet—send the first one below!</p>
+                {% endif %}
+
+                <!-- Collapsible Write a Postcard Form -->
+                <details class="write-postcard-toggle">
+                    <summary class="draw-card-btn" style="display: inline-block; list-style: none;">✍️ Write a Postcard</summary>
+                    <form class="postcard-form" data-url="{% url 'travellog:submit_postcard' dest.id %}" enctype="multipart/form-data">
+                        <input type="text" name="sender_name" placeholder="Your Name" maxlength="60" required class="pixel-input">
+                        <textarea name="message" placeholder="Postcard Description Here (max 280 chars)..." maxlength="280" rows="2" required class="pixel-input"></textarea>
+                        <input type="file" name="image" accept="image/*" class="pixel-input">
+                        <button type="submit" class="pixel-start-btn">Mail Postcard</button>
+                        <p class="postcard-status" style="font-size: 0.85rem; color: #ffd9a0;"></p>
+                    </form>
+                </details>
             </div>
         </div>
     </div>
     {% endfor %}
+
 
     <!-- Letter-Style Contact Window (FR-5, FR-21) -->
 <div id="window-contact" class="os-window hidden" style="top: 10%; left: 30%; width: 500px; height: 470px;">
