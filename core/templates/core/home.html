@@ -44,13 +44,11 @@
         </div>
     </div>
 
-
-    
     <!-- Separate Draggable/Resizable Window for EACH Project -->
     {% for project in all_projects %}
     <div id="project-win-{{ project.id }}" class="os-window hidden"
          data-index="{{ forloop.counter0 }}"
-         style="top: 10%; left: 32%; width: 480px; height: 380px;">
+         style="top: 10%; left: 32%; width: 520px; height: 420px;">
         <div class="window-titlebar">
             <span>{{ project.title }}</span>
             <div class="window-controls">
@@ -62,16 +60,27 @@
         <div class="window-body">
             <div class="window-top-row">
                 <div class="embed-preview">
-                    <iframe data-src="{{ project.embed_url }}" src="" title="{{ project.title }}"></iframe>
-                </div>
-                <div class="embed-actions">
-                    {% if project.embed_url %}
-                    <p>Play Here</p>
-                    <button type="button" class="pixel-start-btn start-embed-btn">START</button>
+                    {% if project.preview_image %}
+                    <img src="{{ project.preview_image.url }}" alt="{{ project.title }} preview" class="project-cover-img">
+                    {% else %}
+                    <div class="project-no-img">No Preview Image</div>
                     {% endif %}
-                    {% if project.repo_url %}
-                    <p>View on...</p>
-                    <a href="{{ project.repo_url }}" target="_blank" class="repo-box">GitHub</a>
+                </div>
+
+                <div class="embed-actions">
+                    {% if project.repo_url or project.itch_url or project.live_url %}
+                    <p style="margin-top: 0;">View on...</p>
+                    <div class="host-links-stack">
+                        {% if project.repo_url %}
+                        <a href="{{ project.repo_url }}" target="_blank" rel="noopener" class="repo-box hover-sfx">GitHub</a>
+                        {% endif %}
+                        {% if project.itch_url %}
+                        <a href="{{ project.itch_url }}" target="_blank" rel="noopener" class="repo-box hover-sfx">itch.io</a>
+                        {% endif %}
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="repo-box hover-sfx">Live Site</a>
+                        {% endif %}
+                    </div>
                     {% endif %}
                 </div>
             </div>
@@ -79,12 +88,18 @@
             <div class="window-details">
                 <h3>Project Description:</h3>
                 <p>{{ project.description }}</p>
+
                 <h3>Skills:</h3>
-                <p>{{ project.skills }}</p>
+                <div class="skills-grid">
+                    {% for skill in project.skill_list %}
+                    <button type="button" class="skill-chip hover-sfx">{{ skill }}</button>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </div>
     {% endfor %}
+
 
     <!-- About Me Window -->
     <div id="window-about" class="os-window hidden" style="top: 8%; left: 26%; width: 460px; height: 420px;">

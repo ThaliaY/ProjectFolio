@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             menuDrawer.classList.toggle('hidden');
         });
     }
-    
+
     // 3. Light/Dark Mode Toggle (Bottom Taskbar Moon Button)
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
@@ -96,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         winEl.addEventListener('mousedown', () => bringToFront(winEl));
+
         if (minBtn) {
             minBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -106,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     winEl.classList.add('hidden');
                     resetFolderIconIfClosed();
                 }
-                });
+            });
         }
 
         if (closeBtn) {
@@ -116,8 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 winEl.classList.add('hidden');
                 winEl.classList.remove('maximized');
                 resetFolderIconIfClosed();
-                const iframe = winEl.querySelector('iframe');
-                if (iframe) iframe.src = '';
             });
         }
 
@@ -174,15 +173,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 6. Start Embedded Project inside Any Project Window
-    document.querySelectorAll('.start-embed-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+    // 6. Play SFX on Hover for Skill Chips & Project Host Buttons
+    document.querySelectorAll('.hover-sfx').forEach(el => {
+        el.addEventListener('mouseenter', () => {
             playClickSound();
-            const winBody = btn.closest('.window-body');
-            const iframe = winBody ? winBody.querySelector('iframe') : null;
-            if (iframe && iframe.dataset.src) {
-              iframe.src = iframe.dataset.src;
-            }
         });
     });
 
@@ -242,7 +236,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-
     // 9. Postcard AJAX Form Submission
     document.querySelectorAll('.postcard-form').forEach(form => {
         form.addEventListener('submit', async (e) => {
@@ -255,9 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'X-CSRFToken': getCookie('csrftoken') || '' },
                 body: formData,
             });
-            const data = await res.json();
-            statusEl.textContent = data.ok ? data.message : data.error;
-            if (data.ok) form.reset();
+
+        const data = await res.json();
+        statusEl.textContent = data.ok ? data.message : data.error;
+
+        if (data.ok) form.reset();
         });
     });
 
