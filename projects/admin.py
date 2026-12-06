@@ -3,5 +3,5 @@ from .models import Project
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('title', 'skills', 'order')
+    list_display = ('title', 'order', 'repo_url', 'itch_url', 'live_url')
     list_editable = ('order',)
