@@ -477,12 +477,56 @@ body:has(.os-window.maximized) .global-nav {
     text-align: right;
 }
 
-/* 9. World Map, Digital Camera & Postcards */
+/* 9. Corkboard Scrapbook, Digital Camera & Airmail Postcards */
+.corkboard-bg {
+    background-color: #b88352;
+    background-image:
+        radial-gradient(rgba(92, 56, 24, 0.25) 1px, transparent 1px),
+        radial-gradient(rgba(235, 195, 148, 0.35) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    border-top: 4px solid #6b3e1e;
+    color: #2b1d0e;
+}
+
+.scrapbook-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.sticky-note {
+    background: #fff9db;
+    color: #2b1d0e;
+    border: 2px solid #c9b97a;
+    padding: 6px 12px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transform: rotate(-3deg);
+    box-shadow: 2px 3px 0px rgba(0, 0, 0, 0.25);
+}
+
+.travel-pill-banner {
+    flex: 1;
+    text-align: center;
+    background: #d8c2f0;
+    color: #3d1270;
+    border: 3px solid #3d1270;
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-weight: bold;
+    font-size: 1.25rem;
+    box-shadow: 2px 3px 0px rgba(0, 0, 0, 0.25);
+}
+
 .world-map-container {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #1b3b6f;
-    border: 3px solid #1a0836;
+    background: #a4c8d8;
+    border: 4px solid #4a2e16;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
     position: relative;
 }
 
@@ -490,11 +534,12 @@ body:has(.os-window.maximized) .global-nav {
     width: 100%;
     height: 100%;
     position: relative;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background: url('../img/WorldMap.jpg') center/100% 100% no-repeat;
 }
+
+
+/* Swap this URL once you export your Procreate world map PNG! */
+/* .pixel-map-canvas { background: url('../img/world-map.png') center/cover no-repeat; } */
 
 .map-pin {
     position: absolute;
@@ -509,7 +554,7 @@ body:has(.os-window.maximized) .global-nav {
 }
 
 .pin-label {
-    background: #1a0836;
+    background: #3d1270;
     color: #ffd9a0;
     font-size: 0.75rem;
     padding: 2px 6px;
@@ -517,45 +562,312 @@ body:has(.os-window.maximized) .global-nav {
     white-space: nowrap;
 }
 
-.camera-frame {
-    background: #1e1030;
-    border: 3px solid #1a0836;
-    padding: 12px;
-    margin-top: 12px;
-    text-align: center;
+/* Destination Two-Column Spread */
+.scrapbook-spread {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 16px;
 }
 
-.camera-slide img {
-    max-width: 100%;
-    max-height: 220px;
-    border: 2px solid #ffffff;
+.scrapbook-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.country-tag-card {
+    background: #f3e5c0;
+    color: #2b1d0e;
+    border: 3px solid #6b3e1e;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.05rem;
+    box-shadow: 2px 3px 0px rgba(0, 0, 0, 0.25);
+}
+
+/* Pink Digital Camera Frame */
+.digital-camera-body {
+    background: linear-gradient(180deg, #f7b2d9 0%, #e58bbd 100%);
+    border: 3px solid #6e2b52;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.35);
+}
+
+.camera-top-trim {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: #591c3f;
+    margin-bottom: 4px;
+    padding: 0 4px;
+}
+
+.camera-lcd-screen {
+    background: #1a1a1a;
+    border: 3px solid #4a4a4a;
+    border-radius: 4px;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.camera-slide {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .camera-slide.hidden {
     display: none;
 }
 
-.camera-controls {
+.camera-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lcd-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    text-align: center;
+}
+
+.lcd-empty {
+    background: #ffffff;
+    color: #111111;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* White Destination Details Sheet */
+.journal-sheet {
+    flex: 1.3;
+    background: #f4f4f6;
+    color: #1f1630;
+    border: 3px solid #4a2e16;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.25);
+}
+
+.journal-title {
+    margin: 0;
+    text-align: center;
+    font-size: 1.15rem;
+    color: #2b1055;
+}
+
+.journal-divider {
+    text-align: center;
+    color: #531b93;
+    font-size: 0.75rem;
+    margin: 4px 0 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.journal-text {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.journal-cam-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 8px;
+    padding-top: 8px;
+    font-weight: bold;
+    color: #2b1055;
 }
 
-.camera-controls button {
-    background: #6a28b8;
-    color: #ffffff;
-    border: 2px solid #1a0836;
-    padding: 4px 10px;
+.journal-cam-nav button {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2b1055;
     cursor: pointer;
+}
+
+/* Airmail Postcard Section (Reference Image 3) */
+.postcard-section-box {
+    background: #2c1645;
+    border: 3px solid #1a0836;
+    padding: 14px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.postcard-heading {
+    margin: 0 0 10px 0;
+    color: #ffd9a0;
+    font-size: 1rem;
+}
+
+.airmail-postcard {
+    background: repeating-linear-gradient(
+        135deg,
+        #c94a4a 0px,
+        #c94a4a 12px,
+        #f5eedc 12px,
+        #f5eedc 22px,
+        #4a76a8 22px,
+        #4a76a8 34px,
+        #f5eedc 34px,
+        #f5eedc 44px
+    );
+    padding: 10px;
+    border: 2px solid #1a0836;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.4);
+    margin: 0 auto 12px auto;
+    max-width: 480px;
+}
+
+.airmail-postcard.hidden {
+    display: none;
+}
+
+.postcard-inner {
+    background: #f5eedc;
+    color: #2b1d0e;
+    display: flex;
+    padding: 12px;
+    gap: 12px;
+    text-align: left;
+}
+
+.postcard-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.polaroid-photo {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 6px 6px 18px 6px;
+    box-shadow: 1px 2px 4px rgba(0,0,0,0.2);
+    transform: rotate(-3deg);
+    position: relative;
+}
+
+.polaroid-tape {
+    width: 36px;
+    height: 10px;
+    background: rgba(218, 185, 120, 0.75);
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.polaroid-photo img {
+    width: 100%;
+    height: 95px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-placeholder {
+    height: 95px;
+    background: #eaeaea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.postcard-from {
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-bottom: 1px solid #555;
+    margin-top: 10px;
+    padding-bottom: 2px;
+}
+
+.postcard-divider {
+    width: 1px;
+    background: #8c7a6b;
+}
+
+.postcard-right {
+    flex: 1.1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.postcard-stamp {
+    align-self: flex-end;
+    border: 2px dotted #5c6b4d;
+    background: #e3e8d8;
+    color: #3d4a31;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 4px 6px;
+    text-align: center;
+}
+
+.postcard-msg {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    margin: 8px 0;
+    background-image: repeating-linear-gradient(transparent, transparent 19px, #999 20px);
+}
+
+.draw-card-btn {
+    background: #d8c2f0;
+    color: #2b1055;
+    border: 2px solid #2b1055;
+    border-radius: 16px;
+    padding: 6px 18px;
     font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.draw-card-btn:hover {
+    background: #ffffff;
+}
+
+.write-postcard-toggle {
+    margin-top: 10px;
 }
 
 .postcard-form {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-top: 10px;
+    text-align: left;
 }
 
 .pixel-input {
@@ -566,19 +878,6 @@ body:has(.os-window.maximized) .global-nav {
     font-family: inherit;
 }
 
-.postcard-item {
-    background: rgba(26, 8, 54, 0.55);
-    border: 2px solid #1a0836;
-    padding: 10px;
-    margin-bottom: 8px;
-}
-
-.postcard-item img {
-    max-width: 100%;
-    max-height: 140px;
-    display: block;
-    margin-bottom: 6px;
-}
 
 /* 10. Bottom OS Taskbar */
 .os-taskbar {
