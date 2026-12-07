@@ -6,6 +6,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from .models import ContactMessage
 
+# View to handle sending contact messages
 @require_POST
 def send_contact(request):
     name = request.POST.get('sender_name', '').strip()
@@ -14,6 +15,7 @@ def send_contact(request):
     message = request.POST.get('message', '').strip()
     send_copy = request.POST.get('send_copy') == 'on'
 
+    # Prevent sending messages with empty fields or invalid email addresses
     if not all([name, email, subject, message]):
         return JsonResponse({'ok': False, 'error': 'Please fill out all fields.'}, status=400)
 
@@ -22,6 +24,7 @@ def send_contact(request):
     except ValidationError:
         return JsonResponse({'ok': False, 'error': 'Please enter a valid email address.'}, status=400)
 
+    # Save the contact message to the database
     ContactMessage.objects.create(
         sender_name=name,
         sender_email=email,
@@ -30,7 +33,7 @@ def send_contact(request):
         send_copy=send_copy,
     )
 
-    # 1. Send message to portfolio owner
+    # Send message to portfolio owner
     send_mail(
         subject=f"[ProjectFolio Contact] {subject}",
         message=f"From: {name} <{email}>\n\n{message}",
@@ -39,7 +42,7 @@ def send_contact(request):
         fail_silently=False,
     )
 
-    # 2. Send copy to visitor if requested (FR-21)
+    # Send copy of message to visitor if requested
     if send_copy:
         send_mail(
             subject=f"Copy of your message: {subject}",

@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentVolume = savedVolume !== null ? parseFloat(savedVolume) : 0.5;
     if (volumeSlider) volumeSlider.value = currentVolume;
 
+    // Helper function to play sound effect on click if volume is enabled
     function playClickSound() {
         if (!clickSfx || currentVolume <= 0) return;
         clickSfx.volume = currentVolume;
@@ -69,11 +70,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Universal Multi-Window Manager (Drag, Focus, Maximize, Minimize, Close)
     let highestZIndex = 50;
+    // Bring a window to the front by increasing its z-index when clicked or dragged
     function bringToFront(winEl) {
         highestZIndex += 1;
         winEl.style.zIndex = highestZIndex;
     }
 
+    // Position windows with a slight offset to avoid complete overlap when opening multiple windows
     document.querySelectorAll('.os-window').forEach(winEl => {
         const idx = parseInt(winEl.dataset.index || '0', 10);
         if (idx > 0) {
@@ -86,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const minBtn = winEl.querySelector('.win-min-btn');
         const maxBtn = winEl.querySelector('.win-max-btn');
 
+        // Reset the folder icon to its closed state if the window is minimized or closed
         function resetFolderIconIfClosed() {
             if (!winEl.classList.contains('hidden')) return;
             const folderBtn = document.querySelector(`.project-folder-btn[data-target="${winEl.id}"]`);
@@ -97,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         winEl.addEventListener('mousedown', () => bringToFront(winEl));
 
+        // Minimize Button: Hide the window and reset folder icon if closed
         if (minBtn) {
             minBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -110,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        // Close Button: Hide the window, remove maximized state, and reset folder icon if closed
         if (closeBtn) {
             closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -120,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        // Maximize Button: Toggle maximized state and bring window to front
         if (maxBtn) {
             maxBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -129,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        // Dragging the window by its titlebar
         if (titlebar) {
             let isDragging = false, offsetX = 0, offsetY = 0;
             titlebar.addEventListener('mousedown', (e) => {
@@ -185,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.addEventListener('click', async () => {
             playClickSound();
             const csrftoken = getCookie('csrftoken') || '';
+            // Send AJAX POST request to toggle achievement completion
             const res = await fetch(card.dataset.url, {
                 method: 'POST',
                 headers: {
@@ -194,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             if (!res.ok) return;
             const data = await res.json();
+            // Update the card's visual state and the global achievement stats
             card.classList.toggle('completed', data.completed);
             card.querySelector('.ach-icon-box').textContent = data.completed ? '🏆' : '🔒';
             card.querySelector('.pct-value').textContent = `${data.percentage}%`;
@@ -208,6 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const counter = spread.querySelector('.cam-counter');
         let current = 0;
 
+        // Helper function to show a specific slide by index and update the counter
         function showSlide(idx) {
             if (!slides.length) return;
             current = (idx + slides.length) % slides.length;
@@ -215,18 +226,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (counter) counter.textContent = `[${current + 1} of ${slides.length}]`;
         }
 
+        // Be able to click the left/right buttons to cycle through slides
         const prevBtn = spread.querySelector('.cam-prev');
         const nextBtn = spread.querySelector('.cam-next');
         if (prevBtn) prevBtn.addEventListener('click', () => { playClickSound(); showSlide(current - 1); });
         if (nextBtn) nextBtn.addEventListener('click', () => { playClickSound(); showSlide(current + 1); });
     });
 
-    // 8b. Postcard "Draw a New Card" Deck Cycler
+    // 8a. Postcard "Draw a New Card" Deck Cycler
     document.querySelectorAll('.postcard-deck').forEach(deck => {
         const cards = deck.querySelectorAll('.airmail-postcard');
         const drawBtn = deck.querySelector('.draw-card-btn');
         let cardIdx = 0;
 
+        // Show the first card
         if (drawBtn && cards.length > 1) {
             drawBtn.addEventListener('click', () => {
                 playClickSound();

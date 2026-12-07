@@ -19,6 +19,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+# URL patterns for the ProjectFolio project
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),

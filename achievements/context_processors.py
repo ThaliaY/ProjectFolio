@@ -1,6 +1,7 @@
 from .models import Achievement, SiteStats
 from .views import _get_completed_ids
 
+# Context processor to provide achievement data to templates
 def achievements_context(request):
     stats, _ = SiteStats.objects.get_or_create(id=1)
     completed_ids = _get_completed_ids(request)
