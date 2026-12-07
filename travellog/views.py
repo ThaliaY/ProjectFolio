@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
 from .models import Destination, Postcard
 
+# View to handle postcard submissions for a specific destination
 @require_POST
 def submit_postcard(request, destination_id):
     destination = get_object_or_404(Destination, id=destination_id)

@@ -1,5 +1,6 @@
 from django.db import models
 
+# ContactMessage Model to save contact message sent by a user
 class ContactMessage(models.Model):
     sender_name = models.CharField(max_length=100)
     sender_email = models.EmailField()

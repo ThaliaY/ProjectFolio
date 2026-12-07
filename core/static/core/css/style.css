@@ -34,21 +34,12 @@ body:has(.os-window.maximized) .global-nav {
     width: 100vw;
     height: 100vh;
     background-color: #241744;
-    background-image:
-        radial-gradient(#ffd9a0 2px, transparent 2px),
-        radial-gradient(#c792ea 2px, transparent 2px),
-        linear-gradient(180deg, #1b1136 0%, #311d5c 65%, #482878 100%);
-    background-size: 90px 90px, 130px 130px, 100% 100%;
-    background-position: 0 0, 45px 45px, 0 0;
     overflow: hidden;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
 }
 
 
 :root[data-theme="light"] .desktop-screen {
     background-color: #7ec8e3;
-    background-image: linear-gradient(180deg, #5da9e9 0%, #9be3ff 70%, #d8f3dc 100%);
 }
 
 /* 3. Top-Right White Pixel Hamburger Button & Drawer */
@@ -346,6 +337,15 @@ body:has(.os-window.maximized) .global-nav {
     font-size: 3.5rem;
     flex-shrink: 0;
 }
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
 
 .profile-intro h1 {
     margin: 0 0 4px 0;

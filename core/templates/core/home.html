@@ -101,8 +101,8 @@
     {% endfor %}
 
 
-    <!-- About Me Window -->
-    <div id="window-about" class="os-window hidden" style="top: 8%; left: 26%; width: 460px; height: 420px;">
+        <!-- About Me Window -->
+    <div id="window-about" class="os-window hidden" style="top: 8%; left: 26%; width: 480px; height: 450px;">
         <div class="window-titlebar">
             <span>About_Me.exe</span>
             <div class="window-controls">
@@ -112,23 +112,47 @@
             </div>
         </div>
         <div class="window-body">
+            {% if profile %}
             <div class="profile-header">
-                <div class="avatar-frame"><div class="avatar-placeholder">👩‍💻</div></div>
+                <div class="avatar-frame">
+                    {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="{{ profile.name }}">
+                    {% else %}
+                    <div class="avatar-placeholder">👩‍💻</div>
+                    {% endif %}
+                </div>
                 <div class="profile-intro">
-                    <h1>Thalia Ysassi</h1>
-                    <p class="subtitle">B.S. in Computer Science & Engineering • UNR</p>
-                    <p>Welcome to ProjectFolio! I build interactive web applications and human-centered interfaces.</p>
+                    <h1>{{ profile.name }}</h1>
+                    <p class="subtitle">{{ profile.subtitle }}</p>
+                    <p>{{ profile.bio }}</p>
                     <div class="social-links">
-                        <a href="https://github.com" target="_blank" class="pixel-badge">GitHub</a>
-                        <a href="https://linkedin.com" target="_blank" class="pixel-badge">LinkedIn</a>
+                        {% if profile.github_url %}
+                        <a href="{{ profile.github_url }}" target="_blank" rel="noopener" class="pixel-badge hover-sfx">GitHub</a>
+                        {% endif %}
+                        {% if profile.linkedin_url %}
+                        <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" class="pixel-badge hover-sfx">LinkedIn</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>
+
+            {% if profile.skill_list %}
+            <hr class="pixel-divider">
+            <h3>Tools & Development</h3>
+            <div class="skills-grid">
+                {% for skill in profile.skill_list %}
+                <button type="button" class="skill-chip hover-sfx">{{ skill }}</button>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% else %}
+            <p>Add your Profile in <code>/admin/</code> to populate About Me!</p>
+            {% endif %}
         </div>
     </div>
 
     <!-- Research Window -->
-    <div id="window-research" class="os-window hidden" style="top: 14%; left: 42%; width: 480px; height: 420px;">
+    <div id="window-research" class="os-window hidden" style="top: 14%; left: 42%; width: 500px; height: 440px;">
         <div class="window-titlebar">
             <span>Research_Displays.exe</span>
             <div class="window-controls">
@@ -138,12 +162,21 @@
             </div>
         </div>
         <div class="window-body">
-            <h2>// Research & Publications</h2>
+            <h2>Research & Publications</h2>
+            {% for item in research_items %}
             <div class="research-card">
-                <h3>Human-Computer Interaction & Gamified Portfolios</h3>
-                <p class="research-meta">CS 420 Research Project • University of Nevada, Reno</p>
-                <p>Investigating how spatial OS interfaces and cookie persistence improve recruiter engagement.</p>
+                <h3>{{ item.title }}</h3>
+                {% if item.meta %}<p class="research-meta">{{ item.meta }}</p>{% endif %}
+                <p>{{ item.description }}</p>
+                {% if item.link_url %}
+                <a href="{{ item.link_url }}" target="_blank" rel="noopener" class="pixel-badge inline-btn hover-sfx">
+                    {{ item.link_label|default:"View Poster / Paper" }}
+                </a>
+                {% endif %}
             </div>
+            {% empty %}
+            <p>Add research items in <code>/admin/</code>!</p>
+            {% endfor %}
         </div>
     </div>
 
@@ -210,10 +243,11 @@
                         data-target="dest-win-{{ dest.id }}"
                         data-x="{{ dest.map_x }}"
                         data-y="{{ dest.map_y }}"
-                        title="{{ dest.country_name }}">
-                        📍<span class="pin-label">{{ dest.country_name }}</span>
+                        title="{{ dest.city_or_region|default:dest.country_name }}">
+                        📍<span class="pin-label">{{ dest.city_or_region|default:dest.country_name }}</span>
                     </button>
                     {% empty %}
+
                     <p style="padding: 20px; color: #fff;">Add destinations with X/Y % coordinates in <code>/admin/</code>!</p>
                     {% endfor %}
                 </div>
@@ -289,7 +323,7 @@
 
             <!-- Bottom Section: Airmail Postcard Deck & Submission (Matches Reference Image 3) -->
             <div class="postcard-section-box">
-                <h3 class="postcard-heading">📮 Visitor Postcards</h3>
+                <h3 class="postcard-heading">Visitor Postcards</h3>
 
                 {% if dest.approved_postcards %}
                 <div class="postcard-deck">
@@ -309,7 +343,7 @@
                             </div>
                             <div class="postcard-divider"></div>
                             <div class="postcard-right">
-                                <div class="postcard-stamp">🌸<br>POST</div>
+                                <div class="postcard-stamp">🌟<br>POST</div>
                                 <p class="postcard-msg">{{ pc.message }}</p>
                                 <div class="postcard-lines"></div>
                             </div>
@@ -327,7 +361,7 @@
 
                 <!-- Collapsible Write a Postcard Form -->
                 <details class="write-postcard-toggle">
-                    <summary class="draw-card-btn" style="display: inline-block; list-style: none;">✍️ Write a Postcard</summary>
+                    <summary class="draw-card-btn" style="display: inline-block; list-style: none;">Write a Postcard</summary>
                     <form class="postcard-form" data-url="{% url 'travellog:submit_postcard' dest.id %}" enctype="multipart/form-data">
                         <input type="text" name="sender_name" placeholder="Your Name" maxlength="60" required class="pixel-input">
                         <textarea name="message" placeholder="Postcard Description Here (max 280 chars)..." maxlength="280" rows="2" required class="pixel-input"></textarea>
